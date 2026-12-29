@@ -54,3 +54,11 @@ npm run start:prod
 Kiểm thử `test:e2e` gọi Neon thật nên cần `.env` hợp lệ và kết nối mạng. Chưa có migration hoặc bảng nghiệp vụ.
 
 Tham khảo [Hướng dẫn Neon với Prisma](https://neon.com/docs/guides/prisma) và [Prisma ORM 7](https://www.prisma.io/docs/orm/v7).
+
+## Deploy trên Render
+
+Tạo Web Service từ branch `main`. Đặt Build Command thành `npm ci --include=dev && npm run build` và Start Command thành `npm start`.
+
+Trong mục Environment của Web Service, đặt `NODE_ENV=production` và `DATABASE_URL` bằng URL pooled của Neon. `DATABASE_URL_UNPOOLED` là URL direct dành cho Prisma CLI khi chạy migration sau này. `FRONTEND_URLS` lưu danh sách origin frontend phân cách bằng dấu phẩy. Ứng dụng hiện chưa áp dụng biến này cho CORS. Render cung cấp `PORT`; ứng dụng đọc giá trị đó khi khởi động.
+
+Đặt Health Check Path thành `/health`. Không đưa `.env` hoặc chuỗi kết nối vào Git. Sau khi deploy, kiểm tra `/health` trên URL Render cấp.
